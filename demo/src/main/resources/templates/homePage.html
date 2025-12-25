@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center">
+
+<div class="bg-slate-800 rounded-lg shadow-xl p-8 max-w-lg w-full text-center space-y-4">
+    <h1 class="text-2xl font-semibold text-white">Home Page</h1>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">
+            Logout
+        </button>
+    </form>
+
+    <div class="text-gray-300">
+        <p>User: <span sec:authentication="principal.username"></span></p>
+        <p>Roles: <span sec:authentication="principal.authorities"></span></p>
+    </div>
+
+    <div class="space-y-2">
+        <div sec:authorize="hasRole('Manager')">
+            <a th:href="@{/showManagers}"
+               class="block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                Managers Page
+            </a>
+        </div>
+
+        <div sec:authorize="hasRole('Admin')">
+            <a th:href="@{/showAdmins}"
+               class="block bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded">
+                Admins Page
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
